@@ -33,6 +33,25 @@ a:focus-visible{outline:2px solid #a9b8ff;outline-offset:4px}
 @media(max-width:720px){.navlinks a.sec{display:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.row{transition:none}}
 </style>
+<style id="motion">
+.cta{transition:background .25s ease,color .25s ease}
+.cta span{display:inline-block;transition:transform .3s cubic-bezier(.2,.7,.2,1)}
+.cta:hover span{transform:translateX(6px)}
+.bar{position:fixed;left:0;top:0;height:2px;width:100%;background:#7b93ff;transform:scaleX(0);transform-origin:0 50%;z-index:10;pointer-events:none}
+.glow{position:relative;overflow:hidden}
+.glow::before{content:"";position:absolute;inset:0;background:radial-gradient(560px circle at var(--mx,50%) var(--my,0%),rgba(123,147,255,.14),transparent 62%);opacity:0;transition:opacity .5s ease;pointer-events:none}
+.glow:hover::before{opacity:1}
+.w{display:inline-block;overflow:hidden;vertical-align:bottom;padding:0 .08em .16em 0;margin:0 -.08em -.16em 0}
+.w>span{display:inline-block}
+html.js .rv{opacity:0;transform:translateY(26px);transition:opacity .9s cubic-bezier(.2,.7,.2,1) var(--d,0ms),transform .9s cubic-bezier(.2,.7,.2,1) var(--d,0ms)}
+html.js .rv.in{opacity:1;transform:none}
+html.js .clip{clip-path:inset(0 0 100% 0);transform:scale(1.04);transition:clip-path 1.3s cubic-bezier(.2,.8,.2,1),transform 1.6s cubic-bezier(.2,.8,.2,1)}
+html.js .clip.in{clip-path:inset(0 0 0 0);transform:none}
+html.js .split .w>span{transform:translateY(112%);transition:transform 1.05s cubic-bezier(.2,.8,.2,1) var(--d,0ms)}
+html.js .split.in .w>span{transform:none}
+@media(prefers-reduced-motion:reduce){html.js .rv,html.js .clip,html.js .split .w>span{opacity:1;transform:none;clip-path:none;transition:none}.cta span,.glow::before{transition:none}.bar{display:none}}
+</style>
+<script>document.documentElement.className+=' js'</script>
 </head>
 <body>
 <div style="font-family: 'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif; color: #d6d8de; background: #08090b; width: 100%; -webkit-font-smoothing: antialiased">
@@ -65,8 +84,11 @@ a:focus-visible{outline:2px solid #a9b8ff;outline-offset:4px}
 </header>
 
 <figure style="max-width: 1240px; margin: 0 auto; padding: 72px 40px 0">
-<img src="assets/home/p1.jpg" width="1800" height="1200" alt="Scale model of a building floor. A robot's verified route runs in blue beside a rejected route drawn as an orange dashed line." style="display: block; width: 100%; height: auto; aspect-ratio: 2 / 1; object-fit: cover; object-position: 50% 45%">
-<figcaption style="margin-top: 16px; font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 12px; line-height: 1.6; color: #8d93a1">From llm-nav-shield. A language model proposes a route, and the shield checks it and replaces it when it is wrong.</figcaption>
+<video controls preload="none" playsinline poster="assets/video/llm-safety-verifier.jpg" style="display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #000000">
+<source src="assets/video/llm-safety-verifier.mp4" type="video/mp4">
+<track kind="captions" src="assets/video/llm-safety-verifier.vtt" srclang="en" label="English" default>
+</video>
+<figcaption style="margin-top: 16px; font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 12px; line-height: 1.6; color: #8d93a1">A three-minute film. The verifier checks routes from a real language model before anything moves.</figcaption>
 </figure>
 
 <section id="results" style="max-width: 1240px; margin: 0 auto; padding: 120px 40px 0">
@@ -89,7 +111,8 @@ a:focus-visible{outline:2px solid #a9b8ff;outline-offset:4px}
 <p style="margin: 0 0 22px; font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 13px; color: #a9b8ff">The main engagement</p>
 <h3 style="margin: 0; font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; color: #f4f3ef; font-size: clamp(36px, 4.4vw, 64px); line-height: 1; letter-spacing: -0.01em">Safety review and runtime guard</h3>
 <p style="margin: 24px 0 0; font-size: 17px; line-height: 1.6; max-width: 540px">For robots steered by a language model or a learned planner. I put a deterministic check between the planner and the hardware, so an unsafe command is stopped before anything moves.</p>
-<p style="margin: 36px 0 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 28px; color: #f4f3ef"><span style="font-family: 'Instrument Serif', Georgia, serif; font-size: clamp(40px, 4vw, 56px); line-height: 1">$3,500</span><span style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 13px; color: #8d93a1">2 weeks, fixed</span></p>
+<p style="margin: 36px 0 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 28px; color: #f4f3ef"><span style="font-family: 'Instrument Serif', Georgia, serif; font-size: clamp(40px, 4vw, 56px); line-height: 1">$6,000</span><span style="font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 13px; color: #8d93a1">2 weeks, fixed</span></p>
+<p style="margin: 22px 0 0; font-size: 15px"><a href="files/sample-safety-summary.pdf">Read a sample safety summary (PDF)</a></p>
 </div>
 <ul style="flex: 4 1 360px; min-width: 0; list-style: none; margin: 0; padding: 0; font-size: 16px; line-height: 1.55; align-self: flex-end; border-bottom: 1px solid rgba(255,255,255,0.1)">
 <li style="padding: 16px 0; border-top: 1px solid rgba(255,255,255,0.1)">A review of every path by which a command reaches your hardware</li>
@@ -103,17 +126,17 @@ a:focus-visible{outline:2px solid #a9b8ff;outline-offset:4px}
 <article class="row" style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 14px 40px; padding: 34px 0; border-bottom: 1px solid rgba(255,255,255,0.1)">
 <h3 style="flex: 2 1 280px; margin: 0; font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; color: #f4f3ef; font-size: clamp(26px, 2.3vw, 34px); line-height: 1.08">Diagnostic</h3>
 <p style="flex: 3 1 360px; margin: 0; font-size: 16px; line-height: 1.6">One problem, gone through properly in your stack, logs or simulation. You get a ranked list of fixes and a fixed quote for doing them.</p>
-<p style="flex: 1 1 190px; margin: 0; font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 13px; line-height: 1.8; color: #f4f3ef">1 week<br><span style="color: #8d93a1">$750, credited to a sprint</span></p>
+<p style="flex: 1 1 190px; margin: 0; font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 13px; line-height: 1.8; color: #f4f3ef">1 week<br><span style="color: #8d93a1">$1,500, credited to a sprint</span></p>
 </article>
 <article class="row" style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 14px 40px; padding: 34px 0; border-bottom: 1px solid rgba(255,255,255,0.1)">
 <h3 style="flex: 2 1 280px; margin: 0; font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; color: #f4f3ef; font-size: clamp(26px, 2.3vw, 34px); line-height: 1.08">ROS 2 navigation</h3>
 <p style="flex: 3 1 360px; margin: 0; font-size: 16px; line-height: 1.6">Nav2 tuned to your robot, sensors and site. Where the stock planners, controllers or costmaps fall short I write the plugin in C++, and I show the difference in simulation with numbers from before and after.</p>
-<p style="flex: 1 1 190px; margin: 0; font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 13px; line-height: 1.8; color: #f4f3ef">4 weeks<br><span style="color: #8d93a1">$4,000</span></p>
+<p style="flex: 1 1 190px; margin: 0; font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 13px; line-height: 1.8; color: #f4f3ef">4 weeks<br><span style="color: #8d93a1">$8,000</span></p>
 </article>
 <article class="row" style="display: flex; flex-wrap: wrap; align-items: baseline; gap: 14px 40px; padding: 34px 0; border-bottom: 1px solid rgba(255,255,255,0.1)">
 <h3 style="flex: 2 1 280px; margin: 0; font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; color: #f4f3ef; font-size: clamp(26px, 2.3vw, 34px); line-height: 1.08">Edge deployment</h3>
 <p style="flex: 3 1 360px; margin: 0; font-size: 16px; line-height: 1.6">Your trained model running on the robot itself. I optimise it for Jetson with TensorRT, measure latency and power, and hand it over as a ROS 2 node.</p>
-<p style="flex: 1 1 190px; margin: 0; font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 13px; line-height: 1.8; color: #f4f3ef">3 weeks<br><span style="color: #8d93a1">$3,000</span></p>
+<p style="flex: 1 1 190px; margin: 0; font-family: 'IBM Plex Mono', ui-monospace, Menlo, monospace; font-size: 13px; line-height: 1.8; color: #f4f3ef">3 weeks<br><span style="color: #8d93a1">$6,000</span></p>
 </article>
 </div>
 <p style="margin: 28px 0 0; font-size: 15px; line-height: 1.6; color: #8d93a1; max-width: 640px"><span style="color: #f4f3ef">Not a fit:</span> on-site roles, hourly staff augmentation, or work that needs a team of five.</p>
@@ -203,5 +226,69 @@ a:focus-visible{outline:2px solid #a9b8ff;outline-offset:4px}
 
 </div>
 <script src="assets/analytics.js" defer></script>
+<script id="motion-js">
+(function(){
+'use strict';
+var d=document,reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+function all(q,r){return Array.prototype.slice.call((r||d).querySelectorAll(q))}
+function split(el,base,step){
+  if(!el)return;var i=0;
+  function walk(node,into){
+    Array.prototype.slice.call(node.childNodes).forEach(function(n){
+      if(n.nodeType===3){
+        n.textContent.split(/(\s+)/).forEach(function(t){
+          if(!t)return;
+          if(/^\s+$/.test(t)){into.appendChild(d.createTextNode(' '));return}
+          var w=d.createElement('span');w.className='w';var s=d.createElement('span');s.textContent=t;
+          s.style.setProperty('--d',(base+i*step)+'ms');i++;w.appendChild(s);into.appendChild(w);
+        });
+      }else if(n.nodeType===1){var c=n.cloneNode(false);into.appendChild(c);walk(n,c)}
+    });
+  }
+  var f=d.createDocumentFragment();walk(el,f);el.textContent='';el.appendChild(f);el.classList.add('split');
+}
+function mark(q,step,base,cls){all(q).forEach(function(el,i){el.classList.add(cls||'rv');el.style.setProperty('--d',((base||0)+i*(step||0))+'ms')})}
+
+split(d.querySelector('header h1'),120,70);
+split(d.querySelector('#guarantee p:nth-of-type(2)'),0,45);
+split(d.querySelector('#contact h2'),0,70);
+mark('header > p:first-child',0,0);
+mark('header > p:nth-of-type(2)',0,900);
+mark('header > div',0,1100);
+mark('body > div > figure',0,1300);
+mark('#results dl > div',110);mark('#results > p',0,300);
+mark('#work > div:first-of-type > *',120);mark('#work > article',0,100);mark('#work > article li',90,350);
+mark('#work > p',0);mark('#work .row',110);
+mark('#guarantee > p:first-child',0);mark('#guarantee > p:last-child',0,700);
+mark('#process img',0,0,'clip');mark('#process h2',0);mark('#process li',110,150);
+mark('#about img',0,0,'clip');mark('#about dl > div',90,300);mark('#about > div > div:last-child > *',130);
+mark('#code > div:first-of-type > *',120);mark('#code a.row',90);mark('#code > p',0);
+mark('#terms h2',0);mark('#terms dl > div',80);
+mark('#contact h2 + div',0,500);mark('#contact footer',0,200);
+
+var panel=d.querySelector('#work > article');
+if(panel){panel.classList.add('glow');panel.addEventListener('pointermove',function(e){var r=panel.getBoundingClientRect();panel.style.setProperty('--mx',(e.clientX-r.left)+'px');panel.style.setProperty('--my',(e.clientY-r.top)+'px')})}
+
+function count(dt){
+  var n=dt.firstChild;if(!n||n.nodeType!==3)return;
+  var raw=n.textContent,to=parseFloat(raw);if(!to)return;
+  var dec=(raw.trim().split('.')[1]||'').length,tail=/\s$/.test(raw)?' ':'',t0=null;
+  function tick(t){if(t0===null)t0=t;var p=Math.min(1,(t-t0)/1300),e=1-Math.pow(1-p,3);n.textContent=(to*e).toFixed(dec)+tail;if(p<1)requestAnimationFrame(tick)}
+  n.textContent=(0).toFixed(dec)+tail;requestAnimationFrame(tick);
+}
+
+var targets=all('.rv,.clip,.split');
+if(reduce||!('IntersectionObserver' in window)){targets.forEach(function(el){el.classList.add('in')});return}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){
+  if(!e.isIntersecting)return;io.unobserve(e.target);var el=e.target.__clip||e.target;el.classList.add('in');
+  if(el.parentNode&&el.parentNode.parentNode&&el.parentNode.parentNode.id==='results'){var dt=el.querySelector('dt');if(dt)setTimeout(function(){count(dt)},parseInt(el.style.getPropertyValue('--d'))||0)}
+})},{threshold:0.15,rootMargin:'0px 0px -6% 0px'});
+targets.forEach(function(el){if(el.classList.contains('clip')){el.parentNode.__clip=el;io.observe(el.parentNode)}else io.observe(el)});
+
+var bar=d.createElement('div');bar.className='bar';bar.setAttribute('aria-hidden','true');d.body.appendChild(bar);
+var tick=false;function prog(){var h=d.documentElement.scrollHeight-innerHeight;bar.style.transform='scaleX('+(h>0?scrollY/h:0)+')';tick=false}
+addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(prog)}},{passive:true});prog();
+})();
+</script>
 </body>
 </html>
