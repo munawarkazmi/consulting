@@ -77,11 +77,11 @@ em{font-style:italic}
 .gate canvas{display:block;width:100%;touch-action:none;cursor:crosshair;border-radius:2px;background:var(--g-paper)}
 .gate .hint{position:absolute;left:0;top:0;transform:translate(-50%,calc(-100% - 18px));background:var(--ink);color:var(--paper);font:500 12px/1 var(--mono);padding:9px 12px;border-radius:999px;pointer-events:none;animation:bob 2.2s var(--ease) infinite}
 @keyframes bob{50%{margin-top:-4px}}
-.gate-read{padding:18px 18px 16px;display:grid;grid-template-columns:1fr auto;gap:6px 18px;align-items:start;min-height:112px}
+.gate-read{padding:18px 18px 16px;display:grid;grid-template-columns:1fr;gap:6px;align-items:start;min-height:150px}
 .gate-read .v{font:400 30px/1.05 var(--serif);color:var(--ink);transition:color .3s}
 .gate[data-state=stop] .v{color:var(--sig)}
-.gate-read .dt{grid-column:1/-1;font-size:14px;line-height:1.5;color:var(--ink2);max-width:46em}
-.gate-acts{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.gate-read .dt{order:2;font-size:14px;line-height:1.5;color:var(--ink2);max-width:46em}
+.gate-acts{display:flex;gap:8px;flex-wrap:wrap;order:3;margin-top:10px}
 .gate-acts button{font:500 12px/1 var(--mono);background:transparent;border:1px solid var(--rule);color:var(--ink);padding:9px 12px;border-radius:999px;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
 .gate-acts button:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 .gate-acts button.pri{background:var(--ink);color:var(--paper);border-color:var(--ink)}
@@ -361,3 +361,51 @@ html.js .clip.in{clip-path:inset(0 0 0 0)}
   .bar{display:none}
   .btn,.row,.repo{transition:none}
 }
+
+/* film cover */
+.film-box{position:relative;border-radius:6px;overflow:hidden;background:var(--night)}
+.film-cover{position:absolute;inset:0;border:0;padding:0;margin:0;cursor:pointer;background:var(--night);display:block;width:100%;color:var(--cream);text-align:left;font:inherit}
+.film-cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05) brightness(.62);transform:scale(1.13);transition:transform 1.2s var(--ease),filter .8s}
+.film-cover::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(19,18,14,.92) 0%,rgba(19,18,14,.55) 22%,rgba(19,18,14,0) 40%),linear-gradient(180deg,rgba(19,18,14,.9) 0%,rgba(19,18,14,.05) 22%,rgba(19,18,14,.1) 45%,rgba(19,18,14,.85))}
+.film-cover:hover img{transform:scale(1.17);filter:grayscale(.6) contrast(1.05) brightness(.7)}
+.film-title{position:absolute;left:clamp(20px,3.5vw,48px);bottom:clamp(20px,3.5vw,44px);z-index:1;display:flex;flex-direction:column;gap:14px;max-width:70%}
+.film-title .k{color:var(--cream2)}.film-title .k b{color:#ff7a4d}
+.ft{font:400 clamp(34px,5vw,76px)/.95 var(--serif);letter-spacing:-.02em;color:var(--cream)}
+.ft em{color:#ff7a4d}
+.film-play{position:absolute;z-index:1;right:clamp(20px,3.5vw,48px);bottom:clamp(20px,3.5vw,44px);width:clamp(64px,8vw,112px);height:clamp(64px,8vw,112px);border-radius:50%;background:var(--sig);display:grid;place-items:center;transition:transform .5s var(--ease),background .3s;box-shadow:0 0 0 0 rgba(212,67,26,.5);animation:ring 2.8s infinite}
+.film-play svg{width:34%;fill:var(--cream);margin-left:6%}
+.film-cover:hover .film-play{transform:scale(1.08)}
+.film-dur{position:absolute;z-index:1;top:20px;right:22px;font:500 12px var(--mono);letter-spacing:.08em;color:var(--cream2)}
+@keyframes ring{0%{box-shadow:0 0 0 0 rgba(212,67,26,.45)}70%{box-shadow:0 0 0 22px rgba(212,67,26,0)}100%{box-shadow:0 0 0 0 rgba(212,67,26,0)}}
+.film-box.playing .film-cover{opacity:0;visibility:hidden;transition:opacity .5s,visibility 0s .5s}
+.film figcaption span:last-child{color:var(--ink2)}
+
+/* opening */
+.proof{position:relative;border-top-color:transparent}
+.proof::before{content:"";position:absolute;left:0;top:-1px;height:1px;width:100%;background:var(--ink);transform-origin:0 50%;transform:scaleX(var(--rule,1));transition:transform 1.4s cubic-bezier(.7,0,.2,1) .5s}
+html.js .proof{--rule:0}html.js .proof.go{--rule:1}
+html.js .nav{animation:navin .9s var(--ease) both}
+@keyframes navin{from{transform:translateY(-100%)}}
+
+/* cursor */
+.cur{position:fixed;left:0;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;border:1px solid var(--ink);border-radius:50%;pointer-events:none;z-index:90;opacity:0;transition:width .35s var(--ease),height .35s var(--ease),margin .35s var(--ease),opacity .3s,background .3s,border-color .3s}
+.cur.on{opacity:.55}
+.cur.big{width:64px;height:64px;margin:-32px 0 0 -32px;background:rgba(212,67,26,.1);border-color:var(--sig);opacity:1}
+.cur.hide{opacity:0}
+.cur.dark{border-color:var(--cream)}
+
+/* figure hover */
+.facts li .fig .bad{transition:stroke-dashoffset 0s}
+.facts li:hover .fig .bad{animation:march 1s linear infinite}
+@keyframes march{to{stroke-dashoffset:-22}}
+.facts li .fig{transition:transform .6s var(--ease)}
+.facts li:hover .fig{transform:translateY(-4px)}
+.plate{transition:box-shadow .6s var(--ease)}
+.plate:hover{box-shadow:0 30px 60px -45px rgba(40,30,10,.45)}
+
+/* clocks */
+.clocks{display:flex;gap:18px;flex-wrap:wrap}
+.clocks span{white-space:nowrap}
+.clocks b{color:var(--cream);font-weight:500;margin-left:6px}
+@media (max-width:560px){.film-title{max-width:62%}.film-dur{display:none}}
+@media (prefers-reduced-motion:reduce){.film-play,html.js .nav{animation:none}.proof::before{transition:none}html.js .proof{--rule:1}.facts li:hover .fig .bad{animation:none}}

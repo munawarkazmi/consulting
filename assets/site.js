@@ -80,6 +80,43 @@
   addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
   addEventListener('resize', onScroll); onScroll();
 
+  // the rule under the headline draws itself in
+  var proof = d.querySelector('.proof'); if (proof) setTimeout(function () { proof.classList.add('go'); }, 60);
+
+  // the film: a cover in the page's own style, the real player underneath
+  var box = d.querySelector('.film-box');
+  if (box) {
+    var v = box.querySelector('video'), cover = box.querySelector('.film-cover');
+    cover.addEventListener('click', function () { box.classList.add('playing'); var p = v.play(); if (p && p.catch) p.catch(function () {}); v.focus(); });
+    v.addEventListener('play', function () { box.classList.add('playing'); });
+  }
+
+  // clocks in the footer
+  var clocks = all('[data-tz]');
+  function clock() {
+    clocks.forEach(function (c) {
+      try { var t = new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: c.getAttribute('data-tz') });
+        if (!c.__l) c.__l = c.textContent; c.innerHTML = c.__l + '<b>' + t + '</b>'; } catch (e) {}
+    });
+  }
+  if (clocks.length) { clock(); setInterval(clock, 30000); }
+
+  // a quiet cursor ring that grows over things you can press
+  if (!reduce && window.matchMedia && matchMedia('(pointer: fine)').matches) {
+    var cur = d.createElement('div'); cur.className = 'cur'; cur.setAttribute('aria-hidden', 'true'); d.body.appendChild(cur);
+    var cx = 0, cy = 0, tx = 0, ty = 0, raf = 0;
+    function move() { cx += (tx - cx) * 0.22; cy += (ty - cy) * 0.22; cur.style.transform = 'translate(' + cx + 'px,' + cy + 'px)'; raf = Math.abs(tx - cx) + Math.abs(ty - cy) > 0.3 ? requestAnimationFrame(move) : 0; }
+    addEventListener('pointermove', function (e) {
+      if (e.pointerType !== 'mouse') return;
+      tx = e.clientX; ty = e.clientY; cur.classList.add('on'); if (!raf) raf = requestAnimationFrame(move);
+      var t = e.target;
+      cur.classList.toggle('hide', !!(t.closest && t.closest('#gate canvas, video')));
+      cur.classList.toggle('big', !!(t.closest && t.closest('a, button')));
+      cur.classList.toggle('dark', !!(t.closest && t.closest('.offer, .guarantee, .contact, .film-box')));
+    }, { passive: true });
+    d.addEventListener('pointerleave', function () { cur.classList.remove('on'); });
+  }
+
   var targets = all('.rv,.clip,.split,.track,[data-count]');
   if (reduce || !('IntersectionObserver' in window)) {
     targets.forEach(function (el) { el.classList.add('in'); if (el.classList.contains('track')) el.style.setProperty('--t', 1); });

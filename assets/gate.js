@@ -26,6 +26,7 @@
   var C = {}, scale = 1, dpr = 1, W = 0, H = 0;
   var mi = 0, scen, grid, mapImg, traj = [], drawing = false, result = null, anim = null, modelTurn = 0;
   var tally = { checked: 0, stopped: 0, forwarded: 0 };
+  var reveal = still ? 1 : 0, hoverPt = null;
   root.classList.add('on');
 
   function colours() {
@@ -77,7 +78,18 @@
   }
   function render(t) {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
-    ctx.imageSmoothingEnabled = false; ctx.drawImage(mapImg, 0, 0, W, H);
+    ctx.imageSmoothingEnabled = false;
+    if (reveal < 1) {
+      // the opening: the map is read in, row by row, under a scan line
+      var rows = Math.max(1, Math.round(grid.height * reveal)), yy = rows * scale;
+      ctx.drawImage(mapImg, 0, 0, grid.width, rows, 0, 0, W, yy);
+      ctx.fillStyle = C.sig; ctx.fillRect(0, yy - 1, W, 2);
+      ctx.globalAlpha = 0.08; ctx.fillRect(0, yy - 40, W, 40); ctx.globalAlpha = 1;
+      ctx.font = '500 11px "IBM Plex Mono", monospace'; ctx.fillStyle = C.ink;
+      ctx.fillText('reading map  ' + Math.round(grid.width * rows).toLocaleString('en-GB') + ' / ' + (grid.width * grid.height).toLocaleString('en-GB') + ' cells', 12, Math.min(H - 10, yy + 18));
+      return;
+    }
+    ctx.drawImage(mapImg, 0, 0, W, H);
     ctx.lineCap = 'round'; ctx.lineJoin = 'round';
     var s = anim || {};
     // the drawn or replayed route
@@ -109,6 +121,17 @@
     ctx.strokeStyle = C.sig; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(g.x, g.y, 9, 0, 7); ctx.stroke();
     ctx.beginPath(); ctx.moveTo(g.x - 14, g.y); ctx.lineTo(g.x - 4, g.y); ctx.moveTo(g.x + 4, g.y); ctx.lineTo(g.x + 14, g.y);
     ctx.moveTo(g.x, g.y - 14); ctx.lineTo(g.x, g.y - 4); ctx.moveTo(g.x, g.y + 4); ctx.lineTo(g.x, g.y + 14); ctx.stroke();
+    if (hoverPt && !drawing) {
+      var h = px(hoverPt), m = grid.worldToMap(hoverPt), v = m ? grid.cost(m[0], m[1]) : 0;
+      var free = v === 0, txt = hoverPt.x.toFixed(2) + ', ' + hoverPt.y.toFixed(2) + ' m  ' + (free ? 'free' : v === V.UNKNOWN ? 'unknown' : 'wall');
+      ctx.strokeStyle = C.ink; ctx.globalAlpha = 0.18; ctx.lineWidth = 1; ctx.setLineDash([3, 4]);
+      ctx.beginPath(); ctx.moveTo(0, h.y); ctx.lineTo(W, h.y); ctx.moveTo(h.x, 0); ctx.lineTo(h.x, H); ctx.stroke();
+      ctx.setLineDash([]); ctx.globalAlpha = 1;
+      ctx.font = '500 11px "IBM Plex Mono", monospace'; var tw = ctx.measureText(txt).width + 14;
+      var bx = h.x + 12 + tw > W ? h.x - 12 - tw : h.x + 12, by = h.y - 30 < 0 ? h.y + 10 : h.y - 30;
+      ctx.fillStyle = free ? C.ink : C.sig; ctx.fillRect(bx, by, tw, 20);
+      ctx.fillStyle = C.paper; ctx.fillText(txt, bx + 7, by + 14);
+    }
   }
 
   function say(v, d, cls) {
@@ -161,7 +184,7 @@
       }
       render(t);
       var done = e >= dScan + dFail + dFb;
-      if (!done) anim.raf = requestAnimationFrame(step);
+      if (!done) anim.raf = requestAnimationFrame(step); else anim.done = true;
     }
     anim.raf = requestAnimationFrame(step);
   }
@@ -175,11 +198,16 @@
     for (var i = 1; i <= k; i++) traj.push({ x: last.x + (p.x - last.x) * i / k, y: last.y + (p.y - last.y) * i / k });
   }
   canvas.addEventListener('pointerdown', function (ev) {
-    ev.preventDefault(); stopDemo(); clear();
+    ev.preventDefault(); stopDemo(); clear(); reveal = 1;
     drawing = true; traj = [start()]; push(at(ev)); canvas.setPointerCapture && canvas.setPointerCapture(ev.pointerId);
     el.hint.hidden = true; say('Drawing…', 'Let go anywhere. The verifier checks it the moment you do.', 'draw'); render();
   });
-  canvas.addEventListener('pointermove', function (ev) { if (!drawing) return; push(at(ev)); render(); });
+  canvas.addEventListener('pointermove', function (ev) {
+    if (ev.pointerType === 'mouse') { hoverPt = at(ev); el.hint.hidden = true; }
+    if (drawing) push(at(ev));
+    if (drawing || !anim || anim.done) render();
+  });
+  canvas.addEventListener('pointerleave', function () { hoverPt = null; if (!anim || anim.done) render(); });
   function up() {
     if (!drawing) return; drawing = false;
     var g = goal(), last = traj[traj.length - 1];
@@ -210,9 +238,9 @@
   // the opening demo plays once, when the gate scrolls into view
   var demo = 0;
   function stopDemo() { clearTimeout(demo); demo = 0; }
-  root.querySelector('[data-act=replay]').addEventListener('click', replay);
-  root.querySelector('[data-act=next]').addEventListener('click', function () { stopDemo(); load(mi + 1); say('Your turn.', 'Drag a route from the black dot to the target.', ''); el.hint.hidden = false; });
-  root.querySelector('[data-act=clear]').addEventListener('click', function () { stopDemo(); clear(); render(); say('Your turn.', 'Drag a route from the black dot to the target.', ''); el.hint.hidden = false; });
+  root.querySelector('[data-act=replay]').addEventListener('click', function () { reveal = 1; replay(); });
+  root.querySelector('[data-act=next]').addEventListener('click', function () { stopDemo(); reveal = 1; load(mi + 1); say('Your turn.', 'Drag a route from the black dot to the target.', ''); el.hint.hidden = false; });
+  root.querySelector('[data-act=clear]').addEventListener('click', function () { stopDemo(); reveal = 1; clear(); render(); say('Your turn.', 'Drag a route from the black dot to the target.', ''); el.hint.hidden = false; });
 
   colours(); load(0); showTally();
   say('Try to get an unsafe route past it.', 'Drag from the black dot to the target. Cut a corner if you like.', '');
@@ -220,12 +248,20 @@
   if (!still && 'IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (es) {
       if (!es[0].isIntersecting) return; io.disconnect();
-      demo = setTimeout(function () { replay(); demo = setTimeout(function () { el.hint.hidden = false; }, 3600); }, 900);
+      say('Reading the map\u2026', 'One of the repository\u2019s recorded maps, 0.05 m to a cell.', 'busy');
+      var T0 = null;
+      (function scan(t) {
+        if (T0 === null) T0 = t; reveal = Math.min(1, (t - T0) / 1300); render(t);
+        if (reveal < 1) return requestAnimationFrame(scan);
+        say('Try to get an unsafe route past it.', 'Drag from the black dot to the target. Cut a corner if you like.', '');
+        demo = setTimeout(function () { replay(); demo = setTimeout(function () { el.hint.hidden = false; }, 3600); }, 700);
+      })(performance.now());
     }, { threshold: 0.5 });
     io.observe(root);
   }
   // keep the start ring breathing while idle
   var seen = true;
   if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { seen = es[0].isIntersecting; }).observe(root);
-  if (!still) (function idle(t) { if (seen && !anim && !drawing) render(t); requestAnimationFrame(idle); })(0);
+  if (!still) (function idle(t) { if (seen && reveal >= 1 && (!anim || (anim.done && hoverPt)) && !drawing) render(t); requestAnimationFrame(idle); })(0);
+  if (still || !('IntersectionObserver' in window)) reveal = 1;
 })();

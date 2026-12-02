@@ -86,12 +86,20 @@
 
 <section class="film">
 <div class="wrap">
-<figure>
+<figure class="film-fig">
+<div class="film-box">
 <video controls preload="none" playsinline poster="assets/video/llm-safety-verifier.jpg">
 <source src="assets/video/llm-safety-verifier.mp4" type="video/mp4">
 <track kind="captions" src="assets/video/llm-safety-verifier.vtt" srclang="en" label="English" default>
 </video>
-<figcaption><span>A three-minute film. The verifier checks routes from a real language model before anything moves.</span><span>03:00</span></figcaption>
+<button type="button" class="film-cover" aria-label="Play the three-minute film">
+<img src="assets/video/llm-safety-verifier.jpg" alt="" loading="lazy" width="1280" height="720">
+<span class="film-title"><span class="k"><b>&#9679;</b>&ensp;The film</span><span class="ft">The verifier, <em>in three minutes.</em></span></span>
+<span class="film-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+<span class="film-dur">03:00</span>
+</button>
+</div>
+<figcaption><span>A three-minute film. The verifier checks routes from a real language model before anything moves.</span><span>Captions included</span></figcaption>
 </figure>
 </div>
 </section>
@@ -517,6 +525,7 @@
 <p class="avail"><span class="live">Next opening: January 2027.</span></p>
 <footer class="foot">
 <span>Munawar Kazmi. Multan, Pakistan.</span>
+<span class="clocks" aria-label="Current time in Multan and London"><span data-tz="Asia/Karachi">Multan</span><span data-tz="Europe/London">London</span><span data-tz="America/New_York">New York</span></span>
 <nav aria-label="Elsewhere"><a href="https://github.com/munawarkazmi">GitHub</a><a href="https://www.linkedin.com/in/munawar-kazmi/">LinkedIn</a><a href="https://orcid.org/0009-0004-6565-6067">ORCID</a><a href="https://munawarkazmi.com/">Research portfolio</a><a href="privacy.html">Privacy</a></nav>
 </footer>
 </div>
