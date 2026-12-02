@@ -1,9 +1,9 @@
-/* Privacy-preserving analytics.
+/* Privacy-preserving analytics for the consulting site.
  *
  * No cookies, no local storage, no personal data, no cross-site tracking, and
- * nothing that would require a consent banner. It answers one question the
- * site could not otherwise answer: how far down the page people actually get,
- * and what they engage with once they are there.
+ * nothing that would require a consent banner. It counts, in aggregate, which
+ * sections of the page are reached, how long visits last, and which documents
+ * and links are opened. It cannot identify a visitor.
  *
  * Nothing is loaded and no request is ever made while SITE_CODE is empty.
  * It also stays silent for anyone sending Do Not Track or Global Privacy
@@ -12,12 +12,13 @@
 (function () {
   'use strict';
 
-  /* ------------------------------------------------------------------ *
-   * Your GoatCounter site code: the first label of your dashboard URL.
-   *   https://YOURCODE.goatcounter.com  ->  'YOURCODE'
-   * Leave empty to disable analytics entirely.
-   * ------------------------------------------------------------------ */
+  /* Your GoatCounter site code: https://YOURCODE.goatcounter.com -> 'YOURCODE'.
+   * Leave empty to disable analytics entirely. */
   var SITE_CODE = 'munawarkazmi';
+
+  /* Everything from this site is filed under this prefix, so it never mixes
+   * with the portfolio, which reports to the same dashboard. */
+  var PREFIX = 'consulting';
 
   if (!SITE_CODE) return;
 
@@ -39,15 +40,31 @@
   var failed = false;
 
   window.goatcounter = window.goatcounter || {};
+  window.goatcounter.path = function () {
+    var p = location.pathname;
+    return PREFIX + (p === '/' || p === '/index.html' ? '/home' : p);
+  };
+
+  /* A link such as consulting.munawarkazmi.com/?ref=newsletter is reported
+   * with "newsletter" as where the visit came from. */
+  window.goatcounter.referrer = function () {
+    var ref = null;
+    try { ref = new URLSearchParams(location.search).get('ref'); } catch (e) {}
+    return ref || document.referrer;
+  };
 
   function send(path, title) {
-    window.goatcounter.count({ path: path, title: title, event: true });
+    window.goatcounter.count({
+      path: function () { return PREFIX + '/' + path; },
+      title: title,
+      event: true
+    });
   }
 
   function track(path, title) {
     if (failed || sent[path]) return;
     sent[path] = true;
-    if (window.goatcounter && typeof window.goatcounter.count === 'function') send(path, title);
+    if (typeof window.goatcounter.count === 'function') send(path, title);
     else queue.push([path, title]);
   }
 
@@ -62,34 +79,53 @@
   s.onerror = function () { failed = true; queue.length = 0; };
   document.head.appendChild(s);
 
-  /* ---- how far down people actually get -----------------------------
-   * Four milestones rather than one event per section: it answers the
-   * funnel question with at most four beacons per visit, and each fires
-   * the moment the section is genuinely in view rather than on unload,
-   * where a request can be cancelled.
+  /* ---- how far down people get --------------------------------------
+   * One event per section, numbered in page order so the dashboard reads
+   * as a funnel. Each fires once, the moment the section is in view.
    */
-  var MILESTONES = [
-    ['engineering', 'Reached: Engineering'],
-    ['research', 'Reached: Research'],
-    ['about', 'Reached: About'],
-    ['contact', 'Reached: Contact']
+  var SECTIONS = [
+    ['results', '01 Results'],
+    ['client', '02 Client work'],
+    ['case', '03 Case study'],
+    ['work', '04 Offers and prices'],
+    ['guarantee', '05 Guarantee'],
+    ['process', '06 Process'],
+    ['about', '07 About'],
+    ['code', '08 Code'],
+    ['terms', '09 Terms'],
+    ['contact', '10 Contact']
   ];
 
   if (window.IntersectionObserver) {
-    MILESTONES.forEach(function (m) {
+    SECTIONS.forEach(function (m) {
       var el = document.getElementById(m[0]);
       if (!el) return;
       var io = new IntersectionObserver(function (entries) {
         if (entries[0].isIntersecting) {
           io.disconnect();
-          track('depth/' + m[0], m[1]);
+          track('reached/' + m[1].slice(0, 2) + '-' + m[0], 'Reached: ' + m[1]);
         }
       }, { threshold: 0, rootMargin: '0px 0px -20% 0px' });
       io.observe(el);
     });
   }
 
-  /* ---- what people engage with once they are there ------------------ */
+  /* ---- how long people stay -----------------------------------------
+   * Counted only while the tab is visible, so a page left open in the
+   * background does not look like a long read.
+   */
+  var TIMES = [[30, '30 seconds'], [120, '2 minutes'], [300, '5 minutes']];
+  var visible = 0;
+  var timer = setInterval(function () {
+    if (document.visibilityState !== 'visible') return;
+    visible += 5;
+    for (var i = 0; i < TIMES.length; i++) {
+      if (visible >= TIMES[i][0]) track('stayed/' + TIMES[i][0] + 's', 'Stayed: ' + TIMES[i][1]);
+    }
+    if (visible >= TIMES[TIMES.length - 1][0]) clearInterval(timer);
+  }, 5000);
+
+  /* ---- what people open ---------------------------------------------- */
   function on(selector, type, path, title) {
     var nodes = document.querySelectorAll(selector);
     for (var i = 0; i < nodes.length; i++) {
@@ -97,9 +133,16 @@
     }
   }
 
-  on('.video-facade', 'click', 'engage/video-played', 'Played a research video');
-  on('a[href$="Kazmi_Resume.pdf"]', 'click', 'engage/resume-opened', 'Opened the resume');
-  on('a[href$="Kazmi_CV.pdf"]', 'click', 'engage/cv-opened', 'Opened the academic CV');
-  on('#copyEmailBtn', 'click', 'engage/email-copied', 'Copied the email address');
-  on('a[href$="guides.html"]', 'click', 'engage/guides-opened', 'Opened the plain-language guides');
+  on('video', 'play', 'opened/film-played', 'Played the film');
+  on('video', 'ended', 'opened/film-finished', 'Watched the film to the end');
+  on('a[href*="calendar.app.google"]', 'click', 'opened/booking-link', 'Clicked: book a call');
+  on('a[href^="mailto:"]', 'click', 'opened/email-link', 'Clicked: email');
+  on('a[href$="consulting-overview.pdf"]', 'click', 'opened/pdf-overview', 'Opened: overview PDF');
+  on('a[href$="sample-safety-summary.pdf"]', 'click', 'opened/pdf-safety-summary', 'Opened: sample safety summary');
+  on('a[href$="sample-statement-of-work.pdf"]', 'click', 'opened/pdf-statement-of-work', 'Opened: sample statement of work');
+  on('a[href$="case-study-muxtronics.pdf"]', 'click', 'opened/pdf-case-muxtronics', 'Opened: Muxtronics case study');
+  on('a[href$="case-study-recorded-robot-data.pdf"]', 'click', 'opened/pdf-case-recorded-data', 'Opened: recorded data case study');
+  on('a[href*="github.com/munawarkazmi"]', 'click', 'opened/github', 'Clicked: a GitHub repository');
+  on('a[href*="linkedin.com"]', 'click', 'opened/linkedin', 'Clicked: LinkedIn');
+  on('a[href="https://munawarkazmi.com/"], a[href*="munawarkazmi.com/work"]', 'click', 'opened/portfolio', 'Clicked: research portfolio');
 })();
