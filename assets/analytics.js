@@ -67,6 +67,7 @@
     if (typeof window.goatcounter.count === 'function') send(path, title);
     else queue.push([path, title]);
   }
+  window.kzTrack = track;
 
   var s = document.createElement('script');
   s.async = true;
@@ -133,6 +134,7 @@
     }
   }
 
+  on('#gate button[data-act=replay]', 'click', 'opened/gate-replay', 'Replayed a model route in the gate');
   on('video', 'play', 'opened/film-played', 'Played the film');
   on('video', 'ended', 'opened/film-finished', 'Watched the film to the end');
   on('a[href*="calendar.app.google"]', 'click', 'opened/booking-link', 'Clicked: book a call');
