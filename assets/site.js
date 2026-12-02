@@ -38,6 +38,11 @@
   mark('.code-head .lead', 0, 200); mark('.repo', 70); mark('.withdrew', 0);
   mark('.terms dl > div', 60);
   mark('.contact .ctas, .contact .avail', 120, 500);
+  // case study pages
+  split(d.querySelector('.cs-hero h1'), 100, 50);
+  mark('.cs-hero .k', 0); mark('.cs-hero .lead', 0, 600); mark('.cs-meta > div', 90, 800);
+  mark('.cs-h', 0); mark('.cs-body > p, .cs-body > ul', 100, 100); mark('.cs-steps li', 120); mark('.cs-chart', 0, 150);
+  mark('.cs-quote blockquote', 0); mark('.cs-two > div', 120); mark('.callout', 0); mark('.cs-next a', 0); mark('.cs-fig-wide .plate', 0, 200);
 
   // nav border once scrolled
   var nav = d.querySelector('.nav');

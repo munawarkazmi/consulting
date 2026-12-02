@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Muxtronics: an intrusion detector that decides on the camera itself | Munawar Kazmi Consulting</title>
+<meta name="description" content="Case study: detection firmware for an ESP32-CAM intrusion detector with no server, no neural network and no vision library. 2,500 units deployed by Muxtronics.">
+<meta name="author" content="Munawar Kazmi">
+<meta name="theme-color" content="#f2eee4">
+<link rel="canonical" href="https://consulting.munawarkazmi.com/muxtronics.html">
+<meta property="og:title" content="Muxtronics: an intrusion detector that decides on the camera itself | Munawar Kazmi Consulting">
+<meta property="og:description" content="Case study: detection firmware for an ESP32-CAM intrusion detector with no server, no neural network and no vision library. 2,500 units deployed by Muxtronics.">
+<meta property="og:image" content="https://consulting.munawarkazmi.com/assets/og-consulting.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://consulting.munawarkazmi.com/muxtronics.html">
+<meta property="og:site_name" content="Munawar Kazmi Consulting">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://consulting.munawarkazmi.com/assets/og-consulting.png">
+<link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-48.png">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/favicon-180.png">
+<link rel="preload" href="assets/fonts/instrument-serif-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/home-fonts.css">
+<link rel="stylesheet" href="assets/consult.css">
+<script>document.documentElement.className+=' js'</script>
+</head>
+<body id="top" class="cs">
+
+<header class="nav">
+<div class="wrap">
+<a class="brand" href="./"><i aria-hidden="true"></i>Munawar Kazmi <span>/ Consulting</span></a>
+<nav class="navlinks" aria-label="Sections">
+<a class="sec" href="./#client">Case studies</a>
+<a class="sec" href="./#work">Work</a>
+<a class="sec" href="./#guarantee">Guarantee</a>
+<a class="sec" href="./#about">About</a>
+<a class="btn sm" href="https://calendar.app.google/UxzkoQkqBZefgQ2x5">Book a call</a>
+</nav>
+</div>
+</header>
+<main>
+
+<section class="cs-hero">
+<div class="wrap">
+<p class="k"><a href="./#client">Case studies</a>&ensp;/&ensp;<b>01</b>&ensp;Client work</p>
+<h1 class="d1">An intrusion detector that decides <em>on the camera itself</em></h1>
+<p class="lead">Muxtronics needed a camera node that could spot an intruder and raise an alert without a server, a neural network or a vision library. I wrote its detection firmware as the sole firmware engineer on the contract.</p>
+<dl class="cs-meta"><div><dt>Client</dt><dd>Muxtronics, Multan, Pakistan</dd></div><div><dt>When</dt><dd>January to May 2025</dd></div><div><dt>Role</dt><dd>Embedded Systems Engineer (contract), sole firmware engineer</dd></div><div><dt>Hardware</dt><dd>ESP32-CAM, with alerts over a LoRa mesh</dd></div></dl>
+</div>
+</section>
+
+<section class="cs-fig-wide">
+<div class="wrap"><div class="plate"><p class="k swipe">Swipe to follow one frame &rarr;</p><div class="mux-wrap"><svg class="fig mux" viewBox="0 0 1160 380" role="img" aria-label="How the Muxtronics camera decides. A camera frame of 800 by 600 pixels is reduced to a 16 by 12 grid of brightness averages. When an intruder enters, three cells change by more than the threshold, and because two or more cells changed, the device reports motion and raises an alert.">
+<text class="lab" x="0" y="40">01</text><text class="lab b" x="30" y="40">Camera frame</text><text class="lab m" x="0" y="62">800 × 600 pixels</text>
+<rect class="pane" x="0" y="86" width="336" height="252"/>
+<path class="thin" d="M0 266 L336 266"/>
+<rect class="thin" x="34" y="144" width="64" height="122"/>
+<rect class="thin" x="226" y="126" width="78" height="62"/><path class="thin" d="M265 126 V188 M226 157 H304"/>
+<g class="walker"><circle class="body" cx="180" cy="190" r="11"/><path class="body" d="M166 266 L169 212 Q180 202 191 212 L194 266 Z"/></g>
+<path class="arrow" d="M350 212.0 H388"/><path class="arrowh" d="M382 207.0 L390 212.0 L382 217.0"/>
+<text class="lab" x="404" y="40">02</text><text class="lab b" x="434" y="40">Brightness averages</text><text class="lab m" x="404" y="62">16 × 12 cells, one number each</text>
+<rect x="405" y="87" width="19" height="19" fill="rgb(200,196,186)"/>
+<rect x="426" y="87" width="19" height="19" fill="rgb(197,193,183)"/>
+<rect x="447" y="87" width="19" height="19" fill="rgb(207,203,193)"/>
+<rect x="468" y="87" width="19" height="19" fill="rgb(195,191,181)"/>
+<rect x="489" y="87" width="19" height="19" fill="rgb(204,200,190)"/>
+<rect x="510" y="87" width="19" height="19" fill="rgb(201,197,187)"/>
+<rect x="531" y="87" width="19" height="19" fill="rgb(195,191,181)"/>
+<rect x="552" y="87" width="19" height="19" fill="rgb(204,200,190)"/>
+<rect x="573" y="87" width="19" height="19" fill="rgb(194,190,180)"/>
+<rect x="594" y="87" width="19" height="19" fill="rgb(202,198,188)"/>
+<rect x="615" y="87" width="19" height="19" fill="rgb(195,191,181)"/>
+<rect x="636" y="87" width="19" height="19" fill="rgb(195,191,181)"/>
+<rect x="657" y="87" width="19" height="19" fill="rgb(202,198,188)"/>
+<rect x="678" y="87" width="19" height="19" fill="rgb(210,206,196)"/>
+<rect x="699" y="87" width="19" height="19" fill="rgb(196,192,182)"/>
+<rect x="720" y="87" width="19" height="19" fill="rgb(198,194,184)"/>
+<rect x="405" y="108" width="19" height="19" fill="rgb(200,196,186)"/>
+<rect x="426" y="108" width="19" height="19" fill="rgb(206,202,192)"/>
+<rect x="447" y="108" width="19" height="19" fill="rgb(199,195,185)"/>
+<rect x="468" y="108" width="19" height="19" fill="rgb(195,191,181)"/>
+<rect x="489" y="108" width="19" height="19" fill="rgb(207,203,193)"/>
+<rect x="510" y="108" width="19" height="19" fill="rgb(188,184,174)"/>
+<rect x="531" y="108" width="19" height="19" fill="rgb(205,201,191)"/>
+<rect x="552" y="108" width="19" height="19" fill="rgb(193,189,179)"/>
+<rect x="573" y="108" width="19" height="19" fill="rgb(190,186,176)"/>
+<rect x="594" y="108" width="19" height="19" fill="rgb(190,186,176)"/>
+<rect x="615" y="108" width="19" height="19" fill="rgb(194,190,180)"/>
+<rect x="636" y="108" width="19" height="19" fill="rgb(204,200,190)"/>
+<rect x="657" y="108" width="19" height="19" fill="rgb(191,187,177)"/>
+<rect x="678" y="108" width="19" height="19" fill="rgb(199,195,185)"/>
+<rect x="699" y="108" width="19" height="19" fill="rgb(200,196,186)"/>
+<rect x="720" y="108" width="19" height="19" fill="rgb(195,191,181)"/>
+<rect x="405" y="129" width="19" height="19" fill="rgb(192,188,178)"/>
+<rect x="426" y="129" width="19" height="19" fill="rgb(183,179,169)"/>
+<rect x="447" y="129" width="19" height="19" fill="rgb(183,179,169)"/>
+<rect x="468" y="129" width="19" height="19" fill="rgb(186,182,172)"/>
+<rect x="489" y="129" width="19" height="19" fill="rgb(195,191,181)"/>
+<rect x="510" y="129" width="19" height="19" fill="rgb(190,186,176)"/>
+<rect x="531" y="129" width="19" height="19" fill="rgb(188,184,174)"/>
+<rect x="552" y="129" width="19" height="19" fill="rgb(193,189,179)"/>
+<rect x="573" y="129" width="19" height="19" fill="rgb(191,187,177)"/>
+<rect x="594" y="129" width="19" height="19" fill="rgb(187,183,173)"/>
+<rect x="615" y="129" width="19" height="19" fill="rgb(197,193,183)"/>
+<rect x="636" y="129" width="19" height="19" fill="rgb(219,215,205)"/>
+<rect x="657" y="129" width="19" height="19" fill="rgb(210,206,196)"/>
+<rect x="678" y="129" width="19" height="19" fill="rgb(217,213,203)"/>
+<rect x="699" y="129" width="19" height="19" fill="rgb(216,212,202)"/>
+<rect x="720" y="129" width="19" height="19" fill="rgb(223,219,209)"/>
+<rect x="405" y="150" width="19" height="19" fill="rgb(190,186,176)"/>
+<rect x="426" y="150" width="19" height="19" fill="rgb(181,177,167)"/>
+<rect x="447" y="150" width="19" height="19" fill="rgb(175,171,161)"/>
+<rect x="468" y="150" width="19" height="19" fill="rgb(158,154,144)"/>
+<rect x="489" y="150" width="19" height="19" fill="rgb(164,160,150)"/>
+<rect x="510" y="150" width="19" height="19" fill="rgb(191,187,177)"/>
+<rect x="531" y="150" width="19" height="19" fill="rgb(179,175,165)"/>
+<rect x="552" y="150" width="19" height="19" fill="rgb(185,181,171)"/>
+<rect x="573" y="150" width="19" height="19" fill="rgb(176,172,162)"/>
+<rect x="594" y="150" width="19" height="19" fill="rgb(189,185,175)"/>
+<rect x="615" y="150" width="19" height="19" fill="rgb(191,187,177)"/>
+<rect x="636" y="150" width="19" height="19" fill="rgb(211,207,197)"/>
+<rect x="657" y="150" width="19" height="19" fill="rgb(217,213,203)"/>
+<rect x="678" y="150" width="19" height="19" fill="rgb(206,202,192)"/>
+<rect x="699" y="150" width="19" height="19" fill="rgb(213,209,199)"/>
+<rect x="720" y="150" width="19" height="19" fill="rgb(211,207,197)"/>
+<rect x="405" y="171" width="19" height="19" fill="rgb(181,177,167)"/>
+<rect x="426" y="171" width="19" height="19" fill="rgb(179,175,165)"/>
+<rect x="447" y="171" width="19" height="19" fill="rgb(166,162,152)"/>
+<rect x="468" y="171" width="19" height="19" fill="rgb(168,164,154)"/>
+<rect x="489" y="171" width="19" height="19" fill="rgb(159,155,145)"/>
+<rect x="510" y="171" width="19" height="19" fill="rgb(183,179,169)"/>
+<rect x="531" y="171" width="19" height="19" fill="rgb(171,167,157)"/>
+<rect x="552" y="171" width="19" height="19" fill="rgb(184,180,170)"/>
+<rect x="573" y="171" width="19" height="19" fill="rgb(182,178,168)"/>
+<rect x="594" y="171" width="19" height="19" fill="rgb(189,185,175)"/>
+<rect x="615" y="171" width="19" height="19" fill="rgb(186,182,172)"/>
+<rect x="636" y="171" width="19" height="19" fill="rgb(199,195,185)"/>
+<rect x="657" y="171" width="19" height="19" fill="rgb(201,197,187)"/>
+<rect x="678" y="171" width="19" height="19" fill="rgb(207,203,193)"/>
+<rect x="699" y="171" width="19" height="19" fill="rgb(194,190,180)"/>
+<rect x="720" y="171" width="19" height="19" fill="rgb(203,199,189)"/>
+<rect x="405" y="192" width="19" height="19" fill="rgb(167,163,153)"/>
+<rect x="426" y="192" width="19" height="19" fill="rgb(166,162,152)"/>
+<rect x="447" y="192" width="19" height="19" fill="rgb(145,141,131)"/>
+<rect x="468" y="192" width="19" height="19" fill="rgb(159,155,145)"/>
+<rect x="489" y="192" width="19" height="19" fill="rgb(146,142,132)"/>
+<rect x="510" y="192" width="19" height="19" fill="rgb(168,164,154)"/>
+<rect x="531" y="192" width="19" height="19" fill="rgb(171,167,157)"/>
+<rect x="552" y="192" width="19" height="19" fill="rgb(181,177,167)"/>
+<rect x="573" y="192" width="19" height="19" fill="rgb(165,161,151)"/>
+<rect class="hot" x="573" y="192" width="19" height="19"/>
+<rect x="594" y="192" width="19" height="19" fill="rgb(172,168,158)"/>
+<rect x="615" y="192" width="19" height="19" fill="rgb(174,170,160)"/>
+<rect x="636" y="192" width="19" height="19" fill="rgb(181,177,167)"/>
+<rect x="657" y="192" width="19" height="19" fill="rgb(180,176,166)"/>
+<rect x="678" y="192" width="19" height="19" fill="rgb(181,177,167)"/>
+<rect x="699" y="192" width="19" height="19" fill="rgb(169,165,155)"/>
+<rect x="720" y="192" width="19" height="19" fill="rgb(172,168,158)"/>
+<rect x="405" y="213" width="19" height="19" fill="rgb(165,161,151)"/>
+<rect x="426" y="213" width="19" height="19" fill="rgb(175,171,161)"/>
+<rect x="447" y="213" width="19" height="19" fill="rgb(157,153,143)"/>
+<rect x="468" y="213" width="19" height="19" fill="rgb(141,137,127)"/>
+<rect x="489" y="213" width="19" height="19" fill="rgb(141,137,127)"/>
+<rect x="510" y="213" width="19" height="19" fill="rgb(162,158,148)"/>
+<rect x="531" y="213" width="19" height="19" fill="rgb(162,158,148)"/>
+<rect x="552" y="213" width="19" height="19" fill="rgb(167,163,153)"/>
+<rect x="573" y="213" width="19" height="19" fill="rgb(169,165,155)"/>
+<rect class="hot" x="573" y="213" width="19" height="19"/>
+<rect x="594" y="213" width="19" height="19" fill="rgb(163,159,149)"/>
+<rect x="615" y="213" width="19" height="19" fill="rgb(158,154,144)"/>
+<rect x="636" y="213" width="19" height="19" fill="rgb(166,162,152)"/>
+<rect x="657" y="213" width="19" height="19" fill="rgb(165,161,151)"/>
+<rect x="678" y="213" width="19" height="19" fill="rgb(169,165,155)"/>
+<rect x="699" y="213" width="19" height="19" fill="rgb(177,173,163)"/>
+<rect x="720" y="213" width="19" height="19" fill="rgb(171,167,157)"/>
+<rect x="405" y="234" width="19" height="19" fill="rgb(162,158,148)"/>
+<rect x="426" y="234" width="19" height="19" fill="rgb(164,160,150)"/>
+<rect x="447" y="234" width="19" height="19" fill="rgb(145,141,131)"/>
+<rect x="468" y="234" width="19" height="19" fill="rgb(133,129,119)"/>
+<rect x="489" y="234" width="19" height="19" fill="rgb(149,145,135)"/>
+<rect x="510" y="234" width="19" height="19" fill="rgb(167,163,153)"/>
+<rect x="531" y="234" width="19" height="19" fill="rgb(169,165,155)"/>
+<rect x="552" y="234" width="19" height="19" fill="rgb(167,163,153)"/>
+<rect x="573" y="234" width="19" height="19" fill="rgb(159,155,145)"/>
+<rect class="hot" x="573" y="234" width="19" height="19"/>
+<rect x="594" y="234" width="19" height="19" fill="rgb(159,155,145)"/>
+<rect x="615" y="234" width="19" height="19" fill="rgb(154,150,140)"/>
+<rect x="636" y="234" width="19" height="19" fill="rgb(164,160,150)"/>
+<rect x="657" y="234" width="19" height="19" fill="rgb(153,149,139)"/>
+<rect x="678" y="234" width="19" height="19" fill="rgb(153,149,139)"/>
+<rect x="699" y="234" width="19" height="19" fill="rgb(156,152,142)"/>
+<rect x="720" y="234" width="19" height="19" fill="rgb(155,151,141)"/>
+<rect x="405" y="255" width="19" height="19" fill="rgb(152,148,138)"/>
+<rect x="426" y="255" width="19" height="19" fill="rgb(147,143,133)"/>
+<rect x="447" y="255" width="19" height="19" fill="rgb(126,122,112)"/>
+<rect x="468" y="255" width="19" height="19" fill="rgb(129,125,115)"/>
+<rect x="489" y="255" width="19" height="19" fill="rgb(128,124,114)"/>
+<rect x="510" y="255" width="19" height="19" fill="rgb(153,149,139)"/>
+<rect x="531" y="255" width="19" height="19" fill="rgb(146,142,132)"/>
+<rect x="552" y="255" width="19" height="19" fill="rgb(163,159,149)"/>
+<rect x="573" y="255" width="19" height="19" fill="rgb(158,154,144)"/>
+<rect x="594" y="255" width="19" height="19" fill="rgb(148,144,134)"/>
+<rect x="615" y="255" width="19" height="19" fill="rgb(151,147,137)"/>
+<rect x="636" y="255" width="19" height="19" fill="rgb(152,148,138)"/>
+<rect x="657" y="255" width="19" height="19" fill="rgb(153,149,139)"/>
+<rect x="678" y="255" width="19" height="19" fill="rgb(148,144,134)"/>
+<rect x="699" y="255" width="19" height="19" fill="rgb(162,158,148)"/>
+<rect x="720" y="255" width="19" height="19" fill="rgb(165,161,151)"/>
+<rect x="405" y="276" width="19" height="19" fill="rgb(149,145,135)"/>
+<rect x="426" y="276" width="19" height="19" fill="rgb(149,145,135)"/>
+<rect x="447" y="276" width="19" height="19" fill="rgb(141,137,127)"/>
+<rect x="468" y="276" width="19" height="19" fill="rgb(142,138,128)"/>
+<rect x="489" y="276" width="19" height="19" fill="rgb(146,142,132)"/>
+<rect x="510" y="276" width="19" height="19" fill="rgb(145,141,131)"/>
+<rect x="531" y="276" width="19" height="19" fill="rgb(156,152,142)"/>
+<rect x="552" y="276" width="19" height="19" fill="rgb(143,139,129)"/>
+<rect x="573" y="276" width="19" height="19" fill="rgb(140,136,126)"/>
+<rect x="594" y="276" width="19" height="19" fill="rgb(159,155,145)"/>
+<rect x="615" y="276" width="19" height="19" fill="rgb(150,146,136)"/>
+<rect x="636" y="276" width="19" height="19" fill="rgb(142,138,128)"/>
+<rect x="657" y="276" width="19" height="19" fill="rgb(150,146,136)"/>
+<rect x="678" y="276" width="19" height="19" fill="rgb(140,136,126)"/>
+<rect x="699" y="276" width="19" height="19" fill="rgb(150,146,136)"/>
+<rect x="720" y="276" width="19" height="19" fill="rgb(159,155,145)"/>
+<rect x="405" y="297" width="19" height="19" fill="rgb(151,147,137)"/>
+<rect x="426" y="297" width="19" height="19" fill="rgb(147,143,133)"/>
+<rect x="447" y="297" width="19" height="19" fill="rgb(139,135,125)"/>
+<rect x="468" y="297" width="19" height="19" fill="rgb(141,137,127)"/>
+<rect x="489" y="297" width="19" height="19" fill="rgb(137,133,123)"/>
+<rect x="510" y="297" width="19" height="19" fill="rgb(149,145,135)"/>
+<rect x="531" y="297" width="19" height="19" fill="rgb(144,140,130)"/>
+<rect x="552" y="297" width="19" height="19" fill="rgb(149,145,135)"/>
+<rect x="573" y="297" width="19" height="19" fill="rgb(140,136,126)"/>
+<rect x="594" y="297" width="19" height="19" fill="rgb(138,134,124)"/>
+<rect x="615" y="297" width="19" height="19" fill="rgb(150,146,136)"/>
+<rect x="636" y="297" width="19" height="19" fill="rgb(153,149,139)"/>
+<rect x="657" y="297" width="19" height="19" fill="rgb(151,147,137)"/>
+<rect x="678" y="297" width="19" height="19" fill="rgb(150,146,136)"/>
+<rect x="699" y="297" width="19" height="19" fill="rgb(150,146,136)"/>
+<rect x="720" y="297" width="19" height="19" fill="rgb(148,144,134)"/>
+<rect x="405" y="318" width="19" height="19" fill="rgb(132,128,118)"/>
+<rect x="426" y="318" width="19" height="19" fill="rgb(138,134,124)"/>
+<rect x="447" y="318" width="19" height="19" fill="rgb(135,131,121)"/>
+<rect x="468" y="318" width="19" height="19" fill="rgb(128,124,114)"/>
+<rect x="489" y="318" width="19" height="19" fill="rgb(128,124,114)"/>
+<rect x="510" y="318" width="19" height="19" fill="rgb(133,129,119)"/>
+<rect x="531" y="318" width="19" height="19" fill="rgb(133,129,119)"/>
+<rect x="552" y="318" width="19" height="19" fill="rgb(141,137,127)"/>
+<rect x="573" y="318" width="19" height="19" fill="rgb(147,143,133)"/>
+<rect x="594" y="318" width="19" height="19" fill="rgb(136,132,122)"/>
+<rect x="615" y="318" width="19" height="19" fill="rgb(146,142,132)"/>
+<rect x="636" y="318" width="19" height="19" fill="rgb(147,143,133)"/>
+<rect x="657" y="318" width="19" height="19" fill="rgb(147,143,133)"/>
+<rect x="678" y="318" width="19" height="19" fill="rgb(135,131,121)"/>
+<rect x="699" y="318" width="19" height="19" fill="rgb(132,128,118)"/>
+<rect x="720" y="318" width="19" height="19" fill="rgb(132,128,118)"/>
+<rect class="frame" x="404" y="86" width="336" height="252"/>
+<text class="lab s hotlab" x="601" y="205">3 cells changed</text><text class="lab s hotlab" x="601" y="221">past the threshold</text>
+<path class="arrow" d="M754 212 H792"/><path class="arrowh" d="M786 207 L794 212 L786 217"/>
+<text class="lab" x="810" y="40">03</text><text class="lab b" x="840" y="40">Decision on the device</text><text class="lab m" x="810" y="62">no server, no model, no library</text>
+<rect class="pane" x="810" y="86" width="300" height="252"/>
+<rect class="thin" x="834" y="110" width="104" height="150" rx="4"/><circle class="thin" cx="886" cy="160" r="22"/><circle class="thin" cx="886" cy="160" r="12"/>
+<path class="thin" d="M828 124 h6 M938 124 h6"/>
+<path class="thin" d="M828 140 h6 M938 140 h6"/>
+<path class="thin" d="M828 156 h6 M938 156 h6"/>
+<path class="thin" d="M828 172 h6 M938 172 h6"/>
+<path class="thin" d="M828 188 h6 M938 188 h6"/>
+<path class="thin" d="M828 204 h6 M938 204 h6"/>
+<path class="thin" d="M828 220 h6 M938 220 h6"/>
+<path class="thin" d="M828 236 h6 M938 236 h6"/>
+<rect class="thin" x="854" y="206" width="64" height="38"/><text class="lab s" x="886" y="229" text-anchor="middle">ESP32</text>
+<text class="lab m" x="962" y="128">cells changed</text><text class="lab b" x="962" y="146">3</text>
+<text class="lab m" x="962" y="168">rule</text><text class="lab b" x="962" y="186">2 or more</text>
+<text class="lab m" x="962" y="208">result</text><text class="lab b out" x="962" y="226">MOTION</text>
+<g class="alert"><rect class="alertbox" x="960" y="262" width="140" height="44" rx="22"/><circle class="alertdot" cx="982" cy="284" r="5"/><text class="lab alertt" x="996" y="289">Alert raised</text></g>
+</svg></div></div></div>
+</section>
+
+<section class="cs-sec"><div class="wrap"><ol class="facts cs-stats"><li><p class="n">2,500 <span>units</span></p><p>deployed in the first phase and still running in the field, as reported by Muxtronics</p></li><li><p class="n">16&times;12 <span>from 800&times;600</span></p><p>each frame is reduced to a small grid of brightness averages before any decision is made</p></li><li><p class="n">0 <span>libraries</span></p><p>no machine-learning or vision code. No OpenCV and no TensorFlow Lite</p></li></ol></div></section>
+<section class="cs-sec "><div class="wrap"><h2 class="cs-h">The constraint</h2><div class="cs-body"><p class="big-p">An ESP32-CAM has a camera, a modest processor and very little memory. The product had to run on exactly that, outdoors, for hours at a time, with no room for a model or a vision library.</p></div></div></section>
+<section class="cs-sec "><div class="wrap"><h2 class="cs-h">What I built</h2><div class="cs-body"><ol class="cs-steps"><li><span class="sn">01</span><div><h3>A pipeline small enough for the chip</h3><p>Each 800&times;600 grayscale frame collapses into a 16&times;12 grid, where every cell is the integer average of 2,500 pixels. The firmware compares each cell with the previous frame. If two or more cells change by more than the threshold, it reports motion.</p></div></li><li><span class="sn">02</span><div><h3>Deterministic, so it can be tested</h3><p>The same frames always produce the same decision. That let me check the logic against hand-computed frames and an independent reference, and have CI compile the firmware for the target board on every change.</p></div></li><li><span class="sn">03</span><div><h3>Alerts that leave the device on their own</h3><p>When the detector fires, the alert travels over Muxtronics&rsquo; LoRa mesh, for which I designed the protocol. The mesh firmware remains confidential to Muxtronics. The detection firmware is public.</p></div></li></ol></div></div></section>
+<section class="cs-quote"><div class="wrap">
+<blockquote><p>&ldquo;Munawar demonstrated exceptional skill in embedded AI deployment during his contract at Muxtronics, leading the ESP32-CAM prototype from concept to a working product.&rdquo;</p>
+<footer><b>Umer Waheed Bukhari</b>CEO, Muxtronics</footer></blockquote>
+</div></section>
+<section class="cs-sec"><div class="wrap cs-two">
+<div><h2 class="cs-h">What I can and cannot say</h2><p>The unit count is Muxtronics&rsquo; figure, and where the devices run is confidential. I quote no field accuracy figures, because I withdrew earlier ones my repository could not back up.</p></div>
+<div><h2 class="cs-h">Why it matters for robots</h2><p>It is the same approach I use for robot safety: a small deterministic check, on constrained hardware, that gives the same answer every time and can be tested before it ships.</p></div>
+</div></section>
+<section class="cs-sec"><div class="wrap">
+<div class="callout"><p><b>See it.</b> The detection firmware is at <a href="https://github.com/munawarkazmi/esp32-cam-motion-detector">github.com/munawarkazmi/esp32-cam-motion-detector</a>, and a browser version of the same pipeline runs on <a href="https://munawarkazmi.com/projects/esp32-motion-detector.html">munawarkazmi.com</a>.</p>
+<a class="pdf" href="files/case-study-muxtronics.pdf">Download this case study</a></div>
+</div></section>
+
+<section class="cs-next">
+<div class="wrap">
+<a href="recorded-robot-data.html"><span class="k">Next case study / my own project</span><span class="t">What recorded robot data found that simulation missed</span><span class="a" aria-hidden="true">&rarr;</span></a>
+</div>
+</section>
+
+<section class="contact" id="contact">
+<div class="wrap">
+<h2>Have a robot that needs to <em>know its limits?</em></h2>
+<div class="ctas">
+<a class="btn light" href="https://calendar.app.google/UxzkoQkqBZefgQ2x5">Book a 30-minute call <span aria-hidden="true">&rarr;</span></a>
+<a class="mail" href="mailto:hello@munawarkazmi.com">hello@munawarkazmi.com</a>
+</div>
+<p class="avail"><span class="live">Next opening: January 2027.</span></p>
+<footer class="foot">
+<span>Munawar Kazmi. Multan, Pakistan.</span>
+<span class="clocks" aria-label="Current time in Multan and London"><span data-tz="Asia/Karachi">Multan</span><span data-tz="Europe/London">London</span><span data-tz="America/New_York">New York</span></span>
+<nav aria-label="Elsewhere"><a href="https://github.com/munawarkazmi">GitHub</a><a href="https://www.linkedin.com/in/munawar-kazmi/">LinkedIn</a><a href="https://orcid.org/0009-0004-6565-6067">ORCID</a><a href="https://munawarkazmi.com/">Research portfolio</a><a href="privacy.html">Privacy</a></nav>
+</footer>
+</div>
+</section>
+</main>
+<script src="assets/site.js" defer></script>
+<script src="assets/analytics.js" defer></script>
+</body>
+</html>

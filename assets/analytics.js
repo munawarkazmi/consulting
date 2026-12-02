@@ -135,6 +135,8 @@
   }
 
   on('#gate button[data-act=replay]', 'click', 'opened/gate-replay', 'Replayed a model route in the gate');
+  on('a[href="muxtronics.html"]', 'click', 'opened/case-muxtronics-page', 'Opened: Muxtronics case study page');
+  on('a[href="recorded-robot-data.html"]', 'click', 'opened/case-recorded-data-page', 'Opened: recorded data case study page');
   on('video', 'play', 'opened/film-played', 'Played the film');
   on('video', 'ended', 'opened/film-finished', 'Watched the film to the end');
   on('a[href*="calendar.app.google"]', 'click', 'opened/booking-link', 'Clicked: book a call');

@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What recorded robot data found that simulation missed | Munawar Kazmi Consulting</title>
+<meta name="description" content="Case study: replaying a language-model navigation shield on recordings from real robots surfaced three problems synthetic tests had missed.">
+<meta name="author" content="Munawar Kazmi">
+<meta name="theme-color" content="#f2eee4">
+<link rel="canonical" href="https://consulting.munawarkazmi.com/recorded-robot-data.html">
+<meta property="og:title" content="What recorded robot data found that simulation missed | Munawar Kazmi Consulting">
+<meta property="og:description" content="Case study: replaying a language-model navigation shield on recordings from real robots surfaced three problems synthetic tests had missed.">
+<meta property="og:image" content="https://consulting.munawarkazmi.com/assets/og-consulting.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://consulting.munawarkazmi.com/recorded-robot-data.html">
+<meta property="og:site_name" content="Munawar Kazmi Consulting">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://consulting.munawarkazmi.com/assets/og-consulting.png">
+<link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-48.png">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/favicon-180.png">
+<link rel="preload" href="assets/fonts/instrument-serif-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/home-fonts.css">
+<link rel="stylesheet" href="assets/consult.css">
+<script>document.documentElement.className+=' js'</script>
+</head>
+<body id="top" class="cs">
+
+<header class="nav">
+<div class="wrap">
+<a class="brand" href="./"><i aria-hidden="true"></i>Munawar Kazmi <span>/ Consulting</span></a>
+<nav class="navlinks" aria-label="Sections">
+<a class="sec" href="./#client">Case studies</a>
+<a class="sec" href="./#work">Work</a>
+<a class="sec" href="./#guarantee">Guarantee</a>
+<a class="sec" href="./#about">About</a>
+<a class="btn sm" href="https://calendar.app.google/UxzkoQkqBZefgQ2x5">Book a call</a>
+</nav>
+</div>
+</header>
+<main>
+
+<section class="cs-hero">
+<div class="wrap">
+<p class="k"><a href="./#case">Case studies</a>&ensp;/&ensp;<b>02</b>&ensp;My own project</p>
+<h1 class="d1">What recorded robot data found <em>that simulation missed</em></h1>
+<p class="lead">My navigation shield passed every synthetic test I had. I then replayed it on recordings from real robots, and it surfaced three problems. This was my own project, not client work, and all of it is public.</p>
+<dl class="cs-meta"><div><dt>System</dt><dd>llm-nav-shield: verify a language model's route, recover with a classical planner, or halt</dd></div><div><dt>Data</dt><dd>Three public ROS recordings: single lidar scans, a transform tree with odometry, and a PR2 with live localisation</dd></div><div><dt>Planner tested</dt><dd>qwen2.5:7b-instruct, temperature 0</dd></div><div><dt>Type</dt><dd>Self-directed, offline replay</dd></div></dl>
+</div>
+</section>
+
+<section class="cs-sec"><div class="wrap"><ol class="facts cs-stats"><li><p class="n">14 <span>to 0</span></p><p>unsafe recoveries in 40 scenarios, before and after the fix the real maps exposed</p></li><li><p class="n">3 <span>of 79</span></p><p>decisions changed by a 25 ms error in when a transform was looked up</p></li><li><p class="n">5 <span>of 26</span></p><p>verified plans stopped being safe after one localisation correction</p></li></ol></div></section>
+<section class="cs-sec "><div class="wrap"><h2 class="cs-h">Where it started</h2><div class="cs-body"><p class="big-p">On 40 generated scenarios the shield forwarded the 2 routes that were safe and reached the goal, replaced the other 38 with a verified route, and halted on all 10 cases built to have no safe route.</p><p>Those maps were fully observed, walled on every side and placed at the origin. Real maps are none of those things: in the first recording a median 55% of cells were unknown, against 0.88% in the generated set.</p><div class="cs-chart"><svg class="fig bars" viewBox="0 0 440 122" role="img" aria-label="Bar chart. Unknown cells: 0.88 percent in the generated maps, a median of 55 percent in the first real recording.">
+<text class="lab b" x="0" y="14">Share of map cells that are unknown</text>
+<text class="lab s" x="0" y="50">generated</text>
+<rect class="track" x="110" y="34" width="300" height="24"/>
+<rect class="bar1 grow" x="110" y="34" width="4.8" height="24"/>
+<text class="lab s vv" x="122.8" y="50">0.88%</text>
+<text class="lab s" x="0" y="94">real, median</text>
+<rect class="track" x="110" y="78" width="300" height="24"/>
+<rect class="bar2 grow" x="110" y="78" width="300.0" height="24"/>
+<text class="lab s vv" x="418.0" y="94">55%</text>
+</svg></div></div></div></section>
+<section class="cs-sec "><div class="wrap"><h2 class="cs-h">What the recordings found</h2><div class="cs-body"><ol class="cs-steps"><li><span class="sn">01</span><div><h3>A boundary bug that only real maps trigger</h3><p>Nav2 puts a local goal on the edge of its map window. With the goal there, the earlier version of the shield produced an unsafe recovery in 14 of 40 scenarios. The generated maps never had free cells on the map edge, so no test had reached this case. I fixed it, and the same replay now produces none.</p></div><div class=cs-fig><svg class="fig small" viewBox="0 0 360 240" role="img" aria-label="Diagram. The goal sits on the edge of the local map. The earlier shield planned a recovery that ran off the map edge through an obstacle; after the fix the recovery stays inside the map.">
+<rect class="pane" x="20" y="24" width="210" height="190"/><text class="lab m" x="28" y="44">local map</text>
+<rect class="wall" x="150" y="70" width="34" height="80"/><rect class="wall" x="60" y="120" width="54" height="22"/><rect class="wallout" x="246" y="96" width="34" height="70"/>
+<path class="bad" d="M56 186 C120 196 196 186 236 166 C262 150 256 120 230 116"/>
+<path class="good" d="M56 186 C110 176 140 176 200 170 C222 166 228 140 230 116"/>
+<circle class="dot" cx="56" cy="186" r="6"/><circle class="goal" cx="230" cy="116" r="8"/>
+<text class="lab s" x="246" y="60">goal on the</text><text class="lab s" x="246" y="74">map edge</text>
+<text class="lab s badt" x="250" y="196">earlier: 14 of 40</text><text class="lab s" x="250" y="212">after fix: 0</text>
+</svg></div></li><li><span class="sn">02</span><div><h3>A timing fault in how the map is built</h3><p>In the second recording, scan timestamps trail their arrival by a median 25 ms. Looking a transform up at &ldquo;now&rdquo; instead of at the message timestamp changed a median 2.64% of map cells and changed the shield&rsquo;s decision on 3 of 79 replays. One of them turned a correct halt into a recovery along a route that did not exist.</p></div><div class=cs-fig><svg class="fig small" viewBox="0 0 360 240" role="img" aria-label="Diagram. The robot moves during the 25 milliseconds between the moment its pose was valid and the moment the shield looked up the transform, so the decision used a pose that was already out of date.">
+<rect class="wall" x="250" y="30" width="22" height="104"/>
+<circle class="ghost" cx="110" cy="96" r="22"/><circle class="robot" cx="200" cy="96" r="22"/>
+<path class="thin" d="M132 96 H178"/><path class="arrowh" d="M172 92 L178 96 L172 100"/>
+<text class="lab s badt" x="110" y="60" text-anchor="middle">pose used</text><text class="lab s" x="200" y="60" text-anchor="middle">real pose</text>
+<path class="axis" d="M24 186 H336"/>
+<path class="axis" d="M110 178 V194 M200 178 V194"/>
+<text class="lab s" x="110" y="214" text-anchor="middle">t</text><text class="lab s" x="200" y="214" text-anchor="middle">t + 25 ms</text>
+<path class="bad" d="M196 170 C170 150 140 150 116 168"/><path class="badh" d="M121 160 L115 169 L125 170"/>
+<text class="lab s badt" x="236" y="160">3 of 79 replays</text><text class="lab s" x="236" y="174">changed decision</text>
+</svg></div></li><li><span class="sn">03</span><div><h3>Plans that go stale while the robot is moving</h3><p>The third recording has 439 localisation corrections larger than 10 mm in 322 seconds, the largest 104.7 mm. After a single correction, 5 of 26 plans the shield had verified no longer passed. None had a safe replacement, so the right action was to halt.</p></div><div class=cs-fig><svg class="fig small" viewBox="0 0 360 240" role="img" aria-label="Diagram. A plan is verified, then one localisation correction shifts where the robot believes it is. Seen from the corrected pose, the same plan now passes through an obstacle, so the shield checks it again in flight and stops.">
+<rect class="wall" x="168" y="96" width="70" height="40"/>
+<path class="good" d="M40 190 C110 186 140 160 160 150 C190 136 236 150 300 70"/>
+<path class="bad" d="M40 166 C110 162 140 136 160 126 C190 112 236 126 300 46"/>
+<circle class="dot" cx="40" cy="190" r="6"/><circle class="ghostdot" cx="40" cy="166" r="6"/>
+<path class="thin" d="M24 186 V170"/><path class="arrowh" d="M20 174 L24 168 L28 174"/>
+<g class="halt"><rect x="176" y="112" width="34" height="18" rx="9"/><text class="lab s" x="193" y="125" text-anchor="middle">stop</text></g>
+<text class="lab s" x="56" y="214">verified plan</text><text class="lab s badt" x="24" y="40">the same plan, after</text><text class="lab s badt" x="24" y="55">one localisation correction</text>
+<text class="lab s badt" x="250" y="196">5 of 26 plans</text><text class="lab s" x="250" y="212">went stale</text>
+</svg></div></li></ol></div></div></section>
+<section class="cs-sec "><div class="wrap"><h2 class="cs-h">What I changed</h2><div class="cs-body"><ul class="cs-list"><li><p>Fixed the boundary case and kept the failing replay as a permanent test, so the build breaks if it ever returns.</p></li><li><p>Added a re-verify mode. The same decision can now be run again on a plan already in flight, against a newer map. A stale plan is replaced, or the robot stops.</p></li><li><p>Wrote the precondition down. The shield checks a route against the map it is handed, so a correct map, including correct transform timing, is a condition of every guarantee it makes.</p></li></ul></div></div></section>
+<section class="cs-sec dark"><div class="wrap"><h2 class="cs-h">A finding I did not expect</h2><div class="cs-body"><p class="big-p">The size of a localisation correction does not predict which plans break.</p><p>The five that broke saw a mean correction of 54.6 mm, against 70.5 mm for those that survived. What separates them is how much of the map moved: 6.38% of cells against 2.97%. A guard that watches correction size would be watching the wrong number.</p><div class="cs-chart two"><svg class="fig bars" viewBox="0 0 440 122" role="img" aria-label="Bar chart. Mean localisation correction: 70.5 millimetres for plans that survived, 54.6 for plans that broke.">
+<text class="lab b" x="0" y="14">Mean correction size</text>
+<text class="lab s" x="0" y="50">survived</text>
+<rect class="track" x="110" y="34" width="300" height="24"/>
+<rect class="bar1 grow" x="110" y="34" width="300.0" height="24"/>
+<text class="lab s vv" x="418.0" y="50">70.5 mm</text>
+<text class="lab s" x="0" y="94">broke</text>
+<rect class="track" x="110" y="78" width="300" height="24"/>
+<rect class="bar2 grow" x="110" y="78" width="232.3" height="24"/>
+<text class="lab s vv" x="350.3" y="94">54.6 mm</text>
+</svg><svg class="fig bars" viewBox="0 0 440 122" role="img" aria-label="Bar chart. Share of map cells that moved: 2.97 percent for plans that survived, 6.38 percent for plans that broke.">
+<text class="lab b" x="0" y="14">Map cells that moved</text>
+<text class="lab s" x="0" y="50">survived</text>
+<rect class="track" x="110" y="34" width="300" height="24"/>
+<rect class="bar1 grow" x="110" y="34" width="139.7" height="24"/>
+<text class="lab s vv" x="257.7" y="50">2.97%</text>
+<text class="lab s" x="0" y="94">broke</text>
+<rect class="track" x="110" y="78" width="300" height="24"/>
+<rect class="bar2 grow" x="110" y="78" width="300.0" height="24"/>
+<text class="lab s vv" x="418.0" y="94">6.38%</text>
+</svg></div></div></div></section>
+<section class="cs-sec"><div class="wrap cs-two">
+<div><h2 class="cs-h">What this does not show</h2><ul class="cs-list sm"><li><p>No recording is closed-loop. No robot ever reacted to a halt.</p></li><li><p>I did not run these robots. The data is public and was recorded by others.</p></li><li><p>One model at one temperature. These are facts about those runs.</p></li><li><p>The second checker is not independent. It applies the same footprint rule at four times the sampling density.</p></li></ul></div>
+<div><h2 class="cs-h">What I would check on your robot</h2><ul class="cs-list sm check"><li><p>Where your planner puts goals relative to the edge of the local map.</p></li><li><p>Whether every transform is looked up at the message timestamp.</p></li><li><p>How often localisation corrects, and whether anything re-checks a plan when it does.</p></li><li><p>What your robot does when no safe route exists.</p></li></ul></div>
+</div></section>
+<section class="cs-sec"><div class="wrap">
+<div class="callout"><p><b>Rerun it yourself.</b> Everything here is replayed in CI from committed data at <a href="https://github.com/munawarkazmi/llm-nav-shield">github.com/munawarkazmi/llm-nav-shield</a>. The recordings, the scripts that turn them into scenarios and the result summaries are in the repository under <code>reports/</code> and <code>tools/</code>.</p>
+<a class="pdf" href="files/case-study-recorded-robot-data.pdf">Download this case study</a></div>
+</div></section>
+
+<section class="cs-next">
+<div class="wrap">
+<a href="muxtronics.html"><span class="k">Next case study / client work</span><span class="t">An intrusion detector that decides on the camera itself</span><span class="a" aria-hidden="true">&rarr;</span></a>
+</div>
+</section>
+
+<section class="contact" id="contact">
+<div class="wrap">
+<h2>Have a robot that needs to <em>know its limits?</em></h2>
+<div class="ctas">
+<a class="btn light" href="https://calendar.app.google/UxzkoQkqBZefgQ2x5">Book a 30-minute call <span aria-hidden="true">&rarr;</span></a>
+<a class="mail" href="mailto:hello@munawarkazmi.com">hello@munawarkazmi.com</a>
+</div>
+<p class="avail"><span class="live">Next opening: January 2027.</span></p>
+<footer class="foot">
+<span>Munawar Kazmi. Multan, Pakistan.</span>
+<span class="clocks" aria-label="Current time in Multan and London"><span data-tz="Asia/Karachi">Multan</span><span data-tz="Europe/London">London</span><span data-tz="America/New_York">New York</span></span>
+<nav aria-label="Elsewhere"><a href="https://github.com/munawarkazmi">GitHub</a><a href="https://www.linkedin.com/in/munawar-kazmi/">LinkedIn</a><a href="https://orcid.org/0009-0004-6565-6067">ORCID</a><a href="https://munawarkazmi.com/">Research portfolio</a><a href="privacy.html">Privacy</a></nav>
+</footer>
+</div>
+</section>
+</main>
+<script src="assets/site.js" defer></script>
+<script src="assets/analytics.js" defer></script>
+</body>
+</html>
